@@ -24,15 +24,6 @@ router = APIRouter()
 
 AUTH_COOKIE_NAME = "chessvariantnotes_access_token"
 
-@router.get("/users", response_model=List[UserRead])
-async def list_users(session: AsyncSession = Depends(get_async_session)):
-    """
-    Return all users (no hashed_password returned because schema omits it).
-    """
-    result = await session.execute(select(User))
-    users = result.scalars().all()
-    return users
-
 @router.get("/me", response_model=Optional[UserRead])
 async def get_current_user(
     request: Request,
